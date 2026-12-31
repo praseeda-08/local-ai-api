@@ -1,0 +1,33 @@
+from pydantic import BaseModel
+
+
+class NoteCreate(BaseModel):
+    title: str
+    content: str
+
+
+class NoteUpdate(BaseModel):
+    title: str
+    content: str
+
+
+class NoteResponse(BaseModel):
+    id: int
+    title: str
+    content: str
+
+    class Config:
+        from_attributes = True
+
+
+class Question(BaseModel):
+    question: str
+
+
+class QAHistoryResponse(BaseModel):
+    id: int
+    question: str
+    answer: str
+
+    class Config:
+        from_attributes = True
